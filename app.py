@@ -93,14 +93,18 @@ with app.app_context():
         
         # Create admin user if it doesn't exist
         from models import User
-        admin_user = User.query.filter_by(username='edson.lemes').first()
+        admin_username = os.environ.get('ADMIN_USERNAME', 'edilson')
+        admin_name = os.environ.get('ADMIN_NAME', 'Edilson')
+        admin_email = os.environ.get('ADMIN_EMAIL', 'edilson@senai.br')
+        admin_password = os.environ.get('ADMIN_PASSWORD', 'senai103103')
+        admin_user = User.query.filter_by(username=admin_username).first()
         if not admin_user:
             admin_user = User()  # type: ignore
-            admin_user.username = 'edson.lemes'
-            admin_user.name = 'Edson Lemes'
+            admin_user.username = admin_username
+            admin_user.name = admin_name
             admin_user.role = 'admin'
-            admin_user.email = 'edson.lemes@senai.br'
-            admin_user.set_password('senai103103')
+            admin_user.email = admin_email
+            admin_user.set_password(admin_password)
             db.session.add(admin_user)
             db.session.commit()
             print("Admin user created successfully")
